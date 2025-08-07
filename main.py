@@ -3,9 +3,16 @@ from fastapi.responses import JSONResponse
 import pandas as pd
 from prophet import Prophet
 import io
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # React frontend
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 @app.post("/forecast/")
 async def forecast_sales(file: UploadFile = File(...)):
     try:
@@ -38,3 +45,4 @@ async def forecast_sales(file: UploadFile = File(...)):
 
     except Exception as e:
         return JSONResponse(status_code=500, content={"error": str(e)})
+
